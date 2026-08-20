@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" width="520" height="128">
+  <title>sembl</title>
+  <rect x="14" y="14" width="62" height="62" rx="14" fill="#E5484D"/>
+  <rect x="33" y="33" width="62" height="62" rx="14" fill="#F5B32A" fill-opacity="0.92"/>
+  <rect x="52" y="52" width="62" height="62" rx="14" fill="#3E7BFA" fill-opacity="0.92"/>
+  <text x="150" y="82" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="62" font-weight="600" fill="#22252A" letter-spacing="-1">sembl</text>
+</svg>

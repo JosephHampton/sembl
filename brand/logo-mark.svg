@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>sembl</title>
+  <!-- three squares, stepped down the diagonal: pieces being assembled.
+       Overlaps stay legible by darkening rather than muddying. -->
+  <defs>
+    <style>.s{rx:14;ry:14}</style>
+  </defs>
+  <rect x="14" y="14" width="62" height="62" rx="14" fill="#E5484D"/>
+  <rect x="33" y="33" width="62" height="62" rx="14" fill="#F5B32A" fill-opacity="0.92"/>
+  <rect x="52" y="52" width="62" height="62" rx="14" fill="#3E7BFA" fill-opacity="0.92"/>
+</svg>

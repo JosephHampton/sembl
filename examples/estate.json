@@ -1,0 +1,635 @@
+{
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "cloudflare",
+   "r": 6,
+   "c": 6,
+   "label": "Cloudflare WAF"
+  },
+  {
+   "id": "n2",
+   "icon": "amazon-route-53",
+   "r": 6,
+   "c": 22,
+   "label": "Route 53"
+  },
+  {
+   "id": "n3",
+   "icon": "aws-shield",
+   "r": 6,
+   "c": 38,
+   "label": "Shield Adv"
+  },
+  {
+   "id": "n4",
+   "icon": "okta",
+   "r": 17,
+   "c": 6,
+   "label": "Okta SSO"
+  },
+  {
+   "id": "n5",
+   "icon": "aws-certificate-manager",
+   "r": 17,
+   "c": 22,
+   "label": "TLS certs"
+  },
+  {
+   "id": "n6",
+   "icon": "amazon-cloudfront",
+   "r": 17,
+   "c": 38,
+   "label": "CloudFront"
+  },
+  {
+   "id": "n7",
+   "icon": "amazon-api-gateway",
+   "r": 6,
+   "c": 92,
+   "label": "API Gateway"
+  },
+  {
+   "id": "n8",
+   "icon": "elastic-load-balancing",
+   "r": 6,
+   "c": 108,
+   "label": "ALB · public"
+  },
+  {
+   "id": "n9",
+   "icon": "nginx",
+   "r": 6,
+   "c": 124,
+   "label": "ingress-nginx"
+  },
+  {
+   "id": "n10",
+   "icon": "aws-fargate",
+   "r": 6,
+   "c": 140,
+   "label": "orders-api"
+  },
+  {
+   "id": "n11",
+   "icon": "aws-lambda",
+   "r": 17,
+   "c": 92,
+   "label": "auth-fn"
+  },
+  {
+   "id": "n12",
+   "icon": "amazon-elastic-kubernetes-service",
+   "r": 17,
+   "c": 108,
+   "label": "checkout-svc"
+  },
+  {
+   "id": "n13",
+   "icon": "apachekafka",
+   "r": 17,
+   "c": 124,
+   "label": "events bus"
+  },
+  {
+   "id": "n14",
+   "icon": "rabbitmq",
+   "r": 17,
+   "c": 140,
+   "label": "job queue"
+  },
+  {
+   "id": "n15",
+   "icon": "aws-secrets-manager",
+   "r": 28,
+   "c": 92,
+   "label": "secrets"
+  },
+  {
+   "id": "n16",
+   "icon": "amazon-elasticache",
+   "r": 28,
+   "c": 108,
+   "label": "session cache"
+  },
+  {
+   "id": "n17",
+   "icon": "postgresql",
+   "r": 28,
+   "c": 124,
+   "label": "orders db"
+  },
+  {
+   "id": "n18",
+   "icon": "mongodb",
+   "r": 28,
+   "c": 140,
+   "label": "catalogue"
+  },
+  {
+   "id": "n19",
+   "icon": "amazon-elastic-container-registry",
+   "r": 39,
+   "c": 92,
+   "label": "ECR"
+  },
+  {
+   "id": "n20",
+   "icon": "elasticsearch",
+   "r": 39,
+   "c": 108,
+   "label": "search index"
+  },
+  {
+   "id": "n21",
+   "icon": "amazon-simple-storage-service-glacier",
+   "r": 39,
+   "c": 124,
+   "label": "archive"
+  },
+  {
+   "id": "n22",
+   "icon": "amazon-cloudwatch",
+   "r": 39,
+   "c": 140,
+   "label": "CloudWatch"
+  },
+  {
+   "id": "n23",
+   "icon": "stripe",
+   "r": 6,
+   "c": 196,
+   "label": "payments"
+  },
+  {
+   "id": "n24",
+   "icon": "datadog",
+   "r": 6,
+   "c": 212,
+   "label": "APM"
+  },
+  {
+   "id": "n25",
+   "icon": "sentry",
+   "r": 17,
+   "c": 196,
+   "label": "error tracking"
+  },
+  {
+   "id": "n26",
+   "icon": "pagerduty",
+   "r": 17,
+   "c": 212,
+   "label": "on-call"
+  },
+  {
+   "id": "n27",
+   "icon": "grafana",
+   "r": 28,
+   "c": 196,
+   "label": "dashboards"
+  },
+  {
+   "id": "n28",
+   "icon": "prometheus",
+   "r": 28,
+   "c": 212,
+   "label": "metrics"
+  },
+  {
+   "id": "n29",
+   "icon": "jira",
+   "r": 39,
+   "c": 196,
+   "label": "incidents"
+  },
+  {
+   "id": "n30",
+   "icon": "github",
+   "r": 39,
+   "c": 212,
+   "label": "github/monorepo"
+  },
+  {
+   "id": "n31",
+   "icon": "elastic-load-balancing",
+   "r": 62,
+   "c": 6,
+   "label": "ALB · standby"
+  },
+  {
+   "id": "n32",
+   "icon": "aws-fargate",
+   "r": 62,
+   "c": 22,
+   "label": "orders-api · warm"
+  },
+  {
+   "id": "n33",
+   "icon": "postgresql",
+   "r": 62,
+   "c": 38,
+   "label": "read replica"
+  },
+  {
+   "id": "n34",
+   "icon": "amazon-route-53",
+   "r": 73,
+   "c": 6,
+   "label": "health checks"
+  },
+  {
+   "id": "n35",
+   "icon": "amazon-simple-storage-service-glacier",
+   "r": 73,
+   "c": 22,
+   "label": "cross-region backup"
+  },
+  {
+   "id": "n36",
+   "icon": "amazon-cloudwatch",
+   "r": 73,
+   "c": 38,
+   "label": "CloudWatch · DR"
+  },
+  {
+   "id": "n37",
+   "icon": "apachekafka",
+   "r": 62,
+   "c": 92,
+   "label": "kafka connect"
+  },
+  {
+   "id": "n38",
+   "icon": "amazon-elasticache",
+   "r": 62,
+   "c": 108,
+   "label": "feature store"
+  },
+  {
+   "id": "n39",
+   "icon": "elasticsearch",
+   "r": 62,
+   "c": 124,
+   "label": "warehouse"
+  },
+  {
+   "id": "n40",
+   "icon": "mongodb",
+   "r": 62,
+   "c": 140,
+   "label": "event lake"
+  },
+  {
+   "id": "n41",
+   "icon": "aws-lambda",
+   "r": 73,
+   "c": 92,
+   "label": "etl jobs"
+  },
+  {
+   "id": "n42",
+   "icon": "docker",
+   "r": 73,
+   "c": 108,
+   "label": "airflow"
+  },
+  {
+   "id": "n43",
+   "icon": "amazon-cloudwatch",
+   "r": 73,
+   "c": 124,
+   "label": "data quality"
+  },
+  {
+   "id": "n44",
+   "icon": "redis",
+   "r": 73,
+   "c": 140,
+   "label": "serving cache"
+  },
+  {
+   "id": "n45",
+   "icon": "terraform",
+   "r": 62,
+   "c": 196,
+   "label": "Terraform Cloud"
+  },
+  {
+   "id": "n46",
+   "icon": "docker",
+   "r": 62,
+   "c": 212,
+   "label": "build images"
+  },
+  {
+   "id": "n47",
+   "icon": "github",
+   "r": 73,
+   "c": 196,
+   "label": "actions runners"
+  },
+  {
+   "id": "n48",
+   "icon": "okta",
+   "r": 73,
+   "c": 212,
+   "label": "SCIM sync"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n1",
+   "to": "n2",
+   "label": "dns"
+  },
+  {
+   "from": "n2",
+   "to": "n6"
+  },
+  {
+   "from": "n3",
+   "to": "n6"
+  },
+  {
+   "from": "n5",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "to": "n7",
+   "label": "https"
+  },
+  {
+   "from": "n4",
+   "to": "n7",
+   "label": "oidc"
+  },
+  {
+   "from": "n7",
+   "to": "n11",
+   "label": "jwt"
+  },
+  {
+   "from": "n7",
+   "to": "n8"
+  },
+  {
+   "from": "n8",
+   "to": "n10"
+  },
+  {
+   "from": "n8",
+   "to": "n12"
+  },
+  {
+   "from": "n9",
+   "to": "n10"
+  },
+  {
+   "from": "n19",
+   "to": "n12",
+   "label": "pull"
+  },
+  {
+   "from": "n10",
+   "to": "n13",
+   "label": "publish"
+  },
+  {
+   "from": "n12",
+   "to": "n14"
+  },
+  {
+   "from": "n10",
+   "to": "n17",
+   "label": "sql"
+  },
+  {
+   "from": "n12",
+   "to": "n16"
+  },
+  {
+   "from": "n12",
+   "to": "n18"
+  },
+  {
+   "from": "n13",
+   "to": "n20",
+   "label": "sink"
+  },
+  {
+   "from": "n17",
+   "to": "n21",
+   "label": "wal"
+  },
+  {
+   "from": "n15",
+   "to": "n12",
+   "label": "iam"
+  },
+  {
+   "from": "n12",
+   "to": "n23",
+   "label": "charge"
+  },
+  {
+   "from": "n10",
+   "to": "n24",
+   "label": "traces"
+  },
+  {
+   "from": "n22",
+   "to": "n27"
+  },
+  {
+   "from": "n25",
+   "to": "n26",
+   "label": "alert"
+  },
+  {
+   "from": "n24",
+   "to": "n26"
+  },
+  {
+   "from": "n17",
+   "to": "n33",
+   "label": "async replication"
+  },
+  {
+   "from": "n21",
+   "to": "n35",
+   "label": "cross-region"
+  },
+  {
+   "from": "n34",
+   "to": "n2",
+   "label": "failover"
+  },
+  {
+   "from": "n13",
+   "to": "n37",
+   "label": "stream"
+  },
+  {
+   "from": "n21",
+   "to": "n40"
+  },
+  {
+   "from": "n37",
+   "to": "n39",
+   "label": "etl"
+  },
+  {
+   "from": "n41",
+   "to": "n39"
+  },
+  {
+   "from": "n39",
+   "to": "n27",
+   "label": "bi"
+  },
+  {
+   "from": "n45",
+   "to": "n46",
+   "label": "plan"
+  },
+  {
+   "from": "n46",
+   "to": "n19",
+   "label": "push"
+  },
+  {
+   "from": "n47",
+   "to": "n45"
+  },
+  {
+   "from": "n30",
+   "to": "n47",
+   "label": "ci"
+  },
+  {
+   "from": "n48",
+   "to": "n4",
+   "label": "users"
+  }
+ ],
+ "shapes": [
+  {
+   "type": "rect",
+   "r": 3,
+   "c": 2,
+   "h": 20,
+   "w": 44
+  },
+  {
+   "type": "rect",
+   "r": 3,
+   "c": 88,
+   "h": 42,
+   "w": 60
+  },
+  {
+   "type": "rect",
+   "r": 3,
+   "c": 192,
+   "h": 42,
+   "w": 28
+  },
+  {
+   "type": "rect",
+   "r": 59,
+   "c": 2,
+   "h": 20,
+   "w": 44
+  },
+  {
+   "type": "rect",
+   "r": 59,
+   "c": 88,
+   "h": 20,
+   "w": 60
+  },
+  {
+   "type": "rect",
+   "r": 59,
+   "c": 192,
+   "h": 20,
+   "w": 28
+  }
+ ],
+ "texts": [
+  {
+   "r": 0,
+   "c": 2,
+   "text": "Global edge",
+   "size": 20
+  },
+  {
+   "r": 22,
+   "c": 3,
+   "text": "anycast · global",
+   "size": 12
+  },
+  {
+   "r": 0,
+   "c": 88,
+   "text": "Production VPC · eu-west-2",
+   "size": 20
+  },
+  {
+   "r": 44,
+   "c": 89,
+   "text": "private subnets · 10.0.0.0/16",
+   "size": 12
+  },
+  {
+   "r": 0,
+   "c": 192,
+   "text": "Third-party SaaS",
+   "size": 20
+  },
+  {
+   "r": 44,
+   "c": 193,
+   "text": "outside PCI scope",
+   "size": 12
+  },
+  {
+   "r": 56,
+   "c": 2,
+   "text": "DR · us-east-1",
+   "size": 20
+  },
+  {
+   "r": 78,
+   "c": 3,
+   "text": "pilot light · RPO 5m",
+   "size": 12
+  },
+  {
+   "r": 56,
+   "c": 88,
+   "text": "Data & analytics",
+   "size": 20
+  },
+  {
+   "r": 78,
+   "c": 89,
+   "text": "batch + streaming",
+   "size": 12
+  },
+  {
+   "r": 56,
+   "c": 192,
+   "text": "Platform / CI",
+   "size": 20
+  },
+  {
+   "r": 78,
+   "c": 193,
+   "text": "change control",
+   "size": 12
+  }
+ ]
+}
