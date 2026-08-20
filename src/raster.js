@@ -37,8 +37,13 @@ export function blit(dst, dw, dh, src, sw, sh, dx, dy, tint) {
 }
 
 export function fillRect(dst, dw, dh, x0, y0, w, h, [r, g, b, a = 255]) {
-  for (let y = Math.max(0, y0); y < Math.min(dh, y0 + h); y++)
-    for (let x = Math.max(0, x0); x < Math.min(dw, x0 + w); x++) {
+  // Snap to whole pixels. Looping from a fractional x0/y0 produced fractional
+  // buffer indices, and writing to one is silently dropped, so anything drawn
+  // at a non-integer position (every line once zoom is not 1) vanished.
+  const xa = Math.max(0, Math.round(x0)), ya = Math.max(0, Math.round(y0));
+  const xb = Math.min(dw, Math.round(x0 + w)), yb = Math.min(dh, Math.round(y0 + h));
+  for (let y = ya; y < yb; y++)
+    for (let x = xa; x < xb; x++) {
       const i = (y * dw + x) * 4;
       dst[i] = r; dst[i+1] = g; dst[i+2] = b; dst[i+3] = a;
     }

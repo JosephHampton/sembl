@@ -88,15 +88,40 @@ for (let i = 0; i < seg(0.2); i++) await push({ view: V2, cursor: { x: 820, y: 4
 
 console.log(`composed ${frames.length} frames (${(frames.length / FPS).toFixed(1)}s)`);
 
-// downscale and stack for an animated GIF
+// Encode with gifski when it is available: its quantiser keeps the thin
+// connector lines and the icon colours far better than a generic GIF writer.
+// Falls back to sharp so the script still works without it.
 const { W, H } = frames[0];
 const outH = Math.round((OUT_W / W) * H);
-const small = [];
-for (const f of frames) {
-  small.push(await sharp(f.buf, { raw: { width: W, height: H, channels: 4 } })
-    .resize(OUT_W, outH, { kernel: 'lanczos3' }).raw().toBuffer());
+const { execFileSync } = await import('node:child_process');
+const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+const { tmpdir } = await import('node:os');
+const { join } = await import('node:path');
+
+let gifski = true;
+try { execFileSync('gifski', ['--version'], { stdio: 'ignore' }); } catch { gifski = false; }
+
+if (gifski) {
+  const dir = mkdtempSync(join(tmpdir(), 'sembl-frames-'));
+  let i = 0;
+  for (const f of frames) {
+    const png = await sharp(f.buf, { raw: { width: W, height: H, channels: 4 } })
+      .resize(OUT_W, outH, { kernel: 'lanczos3' }).png({ compressionLevel: 1 }).toBuffer();
+    writeFileSync(join(dir, `f${String(i++).padStart(5, '0')}.png`), png);
+  }
+  execFileSync('gifski', ['--quiet', '--fps', String(FPS), '--width', String(OUT_W),
+    '--quality', '92', '--motion-quality', '90', '-o', 'brand/demo.gif',
+    ...Array.from({ length: frames.length }, (_, k) => join(dir, `f${String(k).padStart(5, '0')}.png`))]);
+  rmSync(dir, { recursive: true, force: true });
+  console.log('brand/demo.gif', OUT_W + 'x' + outH, '(gifski)');
+} else {
+  const small = [];
+  for (const f of frames) {
+    small.push(await sharp(f.buf, { raw: { width: W, height: H, channels: 4 } })
+      .resize(OUT_W, outH, { kernel: 'lanczos3' }).raw().toBuffer());
+  }
+  await sharp(Buffer.concat(small), { raw: { width: OUT_W, height: outH * small.length, channels: 4, pageHeight: outH } })
+    .gif({ loop: 0, delay: Math.round(1000 / FPS), colours: 256, dither: 0 })
+    .toFile('brand/demo.gif');
+  console.log('brand/demo.gif', OUT_W + 'x' + outH, '(sharp fallback)');
 }
-await sharp(Buffer.concat(small), { raw: { width: OUT_W, height: outH * small.length, channels: 4, pageHeight: outH } })
-  .gif({ loop: 0, delay: Math.round(1000 / FPS), colours: 256, dither: 0 })
-  .toFile('brand/demo.gif');
-console.log('brand/demo.gif', OUT_W + 'x' + outH);
