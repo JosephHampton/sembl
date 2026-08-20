@@ -8,7 +8,14 @@
 <p align="center">
   <b>Architecture diagrams that live in your terminal.</b><br>
   A real canvas you drag, zoom and connect, drawn with the kitty graphics protocol.<br>
-  Runs inside tmux. No browser, no Electron, no dependencies.
+  Runs inside tmux. No browser, no Electron, no dependencies.<br>
+  <b>Free and open source.</b>
+</p>
+
+<p align="center">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-3E7BFA">
+  <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-E5484D">
+  <img alt="icons" src="https://img.shields.io/badge/icons-9%2C600%2B-F5B32A">
 </p>
 
 <p align="center">
@@ -36,8 +43,9 @@ It feels like a web app because it is built like one. Nodes and connectors are
 not redrawn text. They are real GPU-composited images that the terminal moves
 for you, so dragging a node costs a 60-byte escape sequence instead of a repaint.
 
-It is also deliberately small. One process, no runtime dependencies, no daemon
-and no service to sign into. If you are a DevOps engineer or a solutions
+It is also deliberately small, and free. One process, no runtime dependencies,
+no daemon, no account and no service to sign into. MIT licensed, so it is yours
+to fork and change. If you are a DevOps engineer or a solutions
 architect who already lives in tmux over SSH, it is another pane rather than
 another tool.
 
