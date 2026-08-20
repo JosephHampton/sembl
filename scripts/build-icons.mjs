@@ -4,8 +4,8 @@
 import sharp from 'sharp';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { homedir } from 'node:os';
-const DIR = join(homedir(), '.local/share/joes/icons');
+import { ICON_DIR } from '../src/paths.js';
+const DIR = ICON_DIR;
 const OUT = join(DIR, 'raster');
 const SIZE = 128;
 mkdirSync(OUT, { recursive: true });

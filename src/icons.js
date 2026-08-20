@@ -1,6 +1,6 @@
 // icons.js — the icon kit.
 //
-// Primary source: ~/.local/share/joes/icons/manifest.json (built by
+// Primary source: <icon dir>/manifest.json (built by
 // scripts/build-manifest.js) — official AWS Architecture Icons, Azure,
 // GCP, plus simple-icons for external brands. ~4.5k entries.
 // simple-icons ship as black glyphs → recolored light at load for the
@@ -10,6 +10,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { makeBuf, scaleTo, fillRect, drawText, textWidth } from './raster.js';
+import { RASTER_DIR, MANIFEST_PATH } from './paths.js';
 import { encodePng } from './png.js';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
@@ -61,7 +62,7 @@ export const BUILTINS = [
 
 export let MANIFEST = [];
 try {
-  MANIFEST = JSON.parse(readFileSync(join(homedir(), '.local/share/joes/icons/manifest.json'), 'utf8'));
+  MANIFEST = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 } catch {}
 const BY_ID = new Map(MANIFEST.map((e) => [e.id, e]));
 
@@ -85,7 +86,7 @@ const cache = new Map();
 // + zlib at a fixed base size, so the runtime never needs an SVG engine: load,
 // inflate, resample. Falls back to a drawn tile for anything not in the cache
 // (legacy scene ids), so a missing icon degrades instead of crashing.
-const RASTER_DIR = join(homedir(), '.local/share/joes/icons/raster');
+
 const BASE = 128;
 const rawCache = new Map();
 

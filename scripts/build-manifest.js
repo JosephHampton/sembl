@@ -13,9 +13,9 @@
 
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { homedir } from 'node:os';
+import { ICON_DIR } from '../src/paths.js';
 
-const ROOT = join(homedir(), '.local/share/joes/icons');
+const ROOT = ICON_DIR;
 
 function* walk(dir) {
   let entries = [];

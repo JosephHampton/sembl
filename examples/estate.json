@@ -54,7 +54,7 @@
    "icon": "elastic-load-balancing",
    "r": 6,
    "c": 108,
-   "label": "ALB · public"
+   "label": "ALB \u00b7 public"
   },
   {
    "id": "n9",
@@ -213,126 +213,126 @@
   {
    "id": "n31",
    "icon": "elastic-load-balancing",
-   "r": 62,
+   "r": 54,
    "c": 6,
-   "label": "ALB · standby"
+   "label": "ALB \u00b7 standby"
   },
   {
    "id": "n32",
    "icon": "aws-fargate",
-   "r": 62,
+   "r": 54,
    "c": 22,
-   "label": "orders-api · warm"
+   "label": "orders-api \u00b7 warm"
   },
   {
    "id": "n33",
    "icon": "postgresql",
-   "r": 62,
+   "r": 54,
    "c": 38,
    "label": "read replica"
   },
   {
    "id": "n34",
    "icon": "amazon-route-53",
-   "r": 73,
+   "r": 65,
    "c": 6,
    "label": "health checks"
   },
   {
    "id": "n35",
    "icon": "amazon-simple-storage-service-glacier",
-   "r": 73,
+   "r": 65,
    "c": 22,
    "label": "cross-region backup"
   },
   {
    "id": "n36",
    "icon": "amazon-cloudwatch",
-   "r": 73,
+   "r": 65,
    "c": 38,
-   "label": "CloudWatch · DR"
+   "label": "CloudWatch \u00b7 DR"
   },
   {
    "id": "n37",
    "icon": "apachekafka",
-   "r": 62,
+   "r": 54,
    "c": 92,
    "label": "kafka connect"
   },
   {
    "id": "n38",
    "icon": "amazon-elasticache",
-   "r": 62,
+   "r": 54,
    "c": 108,
    "label": "feature store"
   },
   {
    "id": "n39",
    "icon": "elasticsearch",
-   "r": 62,
+   "r": 54,
    "c": 124,
    "label": "warehouse"
   },
   {
    "id": "n40",
    "icon": "mongodb",
-   "r": 62,
+   "r": 54,
    "c": 140,
    "label": "event lake"
   },
   {
    "id": "n41",
    "icon": "aws-lambda",
-   "r": 73,
+   "r": 65,
    "c": 92,
    "label": "etl jobs"
   },
   {
    "id": "n42",
    "icon": "docker",
-   "r": 73,
+   "r": 65,
    "c": 108,
    "label": "airflow"
   },
   {
    "id": "n43",
    "icon": "amazon-cloudwatch",
-   "r": 73,
+   "r": 65,
    "c": 124,
    "label": "data quality"
   },
   {
    "id": "n44",
    "icon": "redis",
-   "r": 73,
+   "r": 65,
    "c": 140,
    "label": "serving cache"
   },
   {
    "id": "n45",
    "icon": "terraform",
-   "r": 62,
+   "r": 54,
    "c": 196,
    "label": "Terraform Cloud"
   },
   {
    "id": "n46",
    "icon": "docker",
-   "r": 62,
+   "r": 54,
    "c": 212,
    "label": "build images"
   },
   {
    "id": "n47",
    "icon": "github",
-   "r": 73,
+   "r": 65,
    "c": 196,
    "label": "actions runners"
   },
   {
    "id": "n48",
    "icon": "okta",
-   "r": 73,
+   "r": 65,
    "c": 212,
    "label": "SCIM sync"
   }
@@ -538,21 +538,21 @@
   },
   {
    "type": "rect",
-   "r": 59,
+   "r": 51,
    "c": 2,
    "h": 20,
    "w": 44
   },
   {
    "type": "rect",
-   "r": 59,
+   "r": 51,
    "c": 88,
    "h": 20,
    "w": 60
   },
   {
    "type": "rect",
-   "r": 59,
+   "r": 51,
    "c": 192,
    "h": 20,
    "w": 28
@@ -568,19 +568,19 @@
   {
    "r": 22,
    "c": 3,
-   "text": "anycast · global",
+   "text": "anycast \u00b7 global",
    "size": 12
   },
   {
    "r": 0,
    "c": 88,
-   "text": "Production VPC · eu-west-2",
+   "text": "Production VPC \u00b7 eu-west-2",
    "size": 20
   },
   {
-   "r": 44,
+   "r": 52,
    "c": 89,
-   "text": "private subnets · 10.0.0.0/16",
+   "text": "private subnets \u00b7 10.0.0.0/16",
    "size": 12
   },
   {
@@ -590,43 +590,43 @@
    "size": 20
   },
   {
-   "r": 44,
+   "r": 52,
    "c": 193,
    "text": "outside PCI scope",
    "size": 12
   },
   {
-   "r": 56,
+   "r": 48,
    "c": 2,
-   "text": "DR · us-east-1",
+   "text": "DR \u00b7 us-east-1",
    "size": 20
   },
   {
-   "r": 78,
+   "r": 70,
    "c": 3,
-   "text": "pilot light · RPO 5m",
+   "text": "pilot light \u00b7 RPO 5m",
    "size": 12
   },
   {
-   "r": 56,
+   "r": 48,
    "c": 88,
    "text": "Data & analytics",
    "size": 20
   },
   {
-   "r": 78,
+   "r": 70,
    "c": 89,
    "text": "batch + streaming",
    "size": 12
   },
   {
-   "r": 56,
+   "r": 48,
    "c": 192,
    "text": "Platform / CI",
    "size": 20
   },
   {
-   "r": 78,
+   "r": 70,
    "c": 193,
    "text": "change control",
    "size": 12
