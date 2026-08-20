@@ -36,6 +36,16 @@ for you, so dragging a node is a 60-byte escape sequence, not a repaint.
 sembl has **zero runtime dependencies** — everything it draws is produced by
 pure JavaScript on top of Node's built-in zlib.
 
+**Standalone binary** — no Node required:
+
+```bash
+git clone https://github.com/JosephHampton/sembl.git
+cd sembl && npm i && node scripts/build-binary.mjs --binary
+./build/sembl
+```
+
+**From source** — needs Node 20+, nothing else:
+
 ```bash
 git clone https://github.com/JosephHampton/sembl.git
 cd sembl && node src/sembl.js

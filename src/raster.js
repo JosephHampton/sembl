@@ -48,9 +48,16 @@ export function fillRect(dst, dw, dh, x0, y0, w, h, [r, g, b, a = 255]) {
 let ATLAS = null;
 function atlas() {
   if (!ATLAS) {
-    const meta = JSON.parse(readFileSync(join(ROOT, 'assets/atlas.json'), 'utf8'));
-    const raw = inflateSync(readFileSync(join(ROOT, 'assets/atlas.bin')));
-    ATLAS = { meta, raw };
+    // A packaged build injects the atlas so the executable is self-contained;
+    // running from source reads it off disk.
+    const embedded = globalThis.__SEMBL_ASSETS__;
+    const meta = embedded
+      ? JSON.parse(Buffer.from(embedded['atlas.json'], 'base64').toString('utf8'))
+      : JSON.parse(readFileSync(join(ROOT, 'assets/atlas.json'), 'utf8'));
+    const bin = embedded
+      ? Buffer.from(embedded['atlas.bin'], 'base64')
+      : readFileSync(join(ROOT, 'assets/atlas.bin'));
+    ATLAS = { meta, raw: inflateSync(bin) };
   }
   return ATLAS;
 }

@@ -1,7 +1,7 @@
 {
   "name": "sembl",
   "version": "1.0.0",
-  "description": "Lucidchart in your terminal \u2014 a diagram editor drawn with the kitty graphics protocol",
+  "description": "Lucidchart in your terminal — a diagram editor drawn with the kitty graphics protocol",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -10,8 +10,8 @@
   "author": "",
   "license": "ISC",
   "type": "module",
-  "dependencies": {},
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sharp": "^0.35.3"
   },
   "bin": {

@@ -3,4 +3,4 @@ exports/
 arc.log
 scene.json
 *.tgz
-package-lock.json
+build/

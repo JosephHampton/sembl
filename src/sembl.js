@@ -818,9 +818,9 @@ async function exportPng() {
       parts.push(`<text x="${X(t2.c)}" y="${Math.round(Y(t2.r) + 0.72 * cellH)}" font-family="Helvetica,Arial,sans-serif" font-size="${t2.size || 16}" fill="#cfcfcf">${esc(String(t2.text).slice(0, 120))}</text>`);
     }
     writeFileSync(file, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${parts.join('')}</svg>`);
-    process.stdout.write(move(1, 1) + '\x1b[K' + `${BLUE} arc${RESET}  ${DIM}exported → ${file}${RESET}`);
+    process.stdout.write(move(1, 1) + '\x1b[K' + `${BLUE} sembl${RESET}  ${DIM}exported → ${file}${RESET}`);
   } catch (e) {
-    process.stdout.write(move(1, 1) + '\x1b[K' + `${BLUE} arc${RESET}  export failed: ${String(e.message).slice(0, 60)}`);
+    process.stdout.write(move(1, 1) + '\x1b[K' + `${BLUE} sembl${RESET}  export failed: ${String(e.message).slice(0, 60)}`);
   }
   setTimeout(drawTitle, 2500);
 }
@@ -956,21 +956,21 @@ function drawTitle() {
   let s = move(1, 1) + '\x1b[K';
   const zTag = view.z !== 1 ? `  ${BLUE}z${view.z}${RESET}` : '';
   if (labelEdit) {
-    s += `${BLUE} arc · label${RESET}  ${labelEdit.q}${BLUE}▌${RESET}  ${DIM}enter saves · backspace edits${RESET}`;
+    s += `${BLUE} sembl · label${RESET}  ${labelEdit.q}${BLUE}▌${RESET}  ${DIM}enter saves · backspace edits${RESET}`;
   } else if (filter) {
-    s += `${BLUE} arc${RESET}  /${filter.q}${BLUE}▌${RESET}  ${DIM}searching ${MANIFEST.length} icons · enter keeps results${RESET}`;
+    s += `${BLUE} sembl${RESET}  /${filter.q}${BLUE}▌${RESET}  ${DIM}searching ${MANIFEST.length} icons · enter keeps results${RESET}`;
   } else if (mode === 'connect') {
-    s += `${BLUE} arc · connect${RESET}${zTag}  ${DIM}click a node, then its target · double-click a line to label it · c exits${RESET}`;
+    s += `${BLUE} sembl · connect${RESET}${zTag}  ${DIM}click a node, then its target · double-click a line to label it · c exits${RESET}`;
   } else if (mode === 'rect') {
-    s += `${BLUE} arc · rectangle${RESET}${zTag}  ${DIM}drag a box on the canvas · r exits${RESET}`;
+    s += `${BLUE} sembl · rectangle${RESET}${zTag}  ${DIM}drag a box on the canvas · r exits${RESET}`;
   } else if (mode === 'text') {
-    s += `${BLUE} arc · text${RESET}${zTag}  ${DIM}click where you want to write · t exits${RESET}`;
+    s += `${BLUE} sembl · text${RESET}${zTag}  ${DIM}click where you want to write · t exits${RESET}`;
   } else if (mode === 'delete') {
-    s += `${BLUE} arc · delete${RESET}${zTag}  ${DIM}click a node, connector, box, or text to remove it · x exits${RESET}`;
+    s += `${BLUE} sembl · delete${RESET}${zTag}  ${DIM}click a node, connector, box, or text to remove it · x exits${RESET}`;
   } else if (mode === 'select') {
-    s += `${BLUE} arc · select${RESET}${zTag}  ${DIM}click nodes to (de)select · drag moves all · x deletes all · s exits${RESET}`;
+    s += `${BLUE} sembl · select${RESET}${zTag}  ${DIM}click nodes to (de)select · drag moves all · x deletes all · s exits${RESET}`;
   } else {
-    s += `${BLUE} arc${RESET}${zTag}  ${DIM}drag icons · dbl-click renames · / search · c connect · r rect · t text · s select · x delete · u undo · e export · arrows pan · +-/ctrl+scroll zoom · q${RESET}`;
+    s += `${BLUE} sembl${RESET}${zTag}  ${DIM}drag icons · dbl-click renames · / search · c connect · r rect · t text · s select · x delete · u undo · e export · arrows pan · +-/ctrl+scroll zoom · q${RESET}`;
   }
   process.stdout.write(s);
 }

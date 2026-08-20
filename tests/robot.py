@@ -11,7 +11,7 @@ import json, subprocess, sys, time
 from pathlib import Path
 
 import os
-SOCK = os.environ.get("ARC_ROBOT_SOCK", "/private/tmp/tmux-501/default")
+SOCK = "/private/tmp/tmux-501/default"
 TARGET = os.environ.get("ARC_ROBOT_TARGET", "sembl")
 SCENE = Path(os.environ.get("ARC_ROBOT_SCENE", Path(__file__).resolve().parent.parent / "scene.json"))
 
@@ -60,7 +60,7 @@ srow = lambda wr: wr + 2
 raw("")  # lone ESC byte
 time.sleep(0.5)
 key("0"); time.sleep(2)
-if "arc  " not in title() and "z" in title(): die(f"could not reach normal mode/view (title: {title()[:40]!r})")
+if "sembl  " not in title() and "z" in title(): die(f"could not reach normal mode/view (title: {title()[:40]!r})")
 
 pre = scene()
 pre_nodes = {n["id"] for n in pre["nodes"]}
