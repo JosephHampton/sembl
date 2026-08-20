@@ -9,7 +9,7 @@ import { encodePng } from '../src/png.js';
 
 const scene = JSON.parse(readFileSync(process.argv[2] || '/tmp/sembl-demo-scene.json', 'utf8'));
 const cellW = 14, cellH = 29;
-const COLS = 252, ROWS = 82;                 // a full-screen terminal
+const COLS = 174, ROWS = 56;                 // a full-screen terminal
 const g = { cellW, cellH, ghostC: 8, ghostR: 4, paletteCols: 22,
   bgCols: COLS, bgRows: ROWS - 1, canvasCols: COLS - 22, slots: [] };
 const W = COLS * cellW, H = ROWS * cellH;
@@ -37,7 +37,7 @@ fillRect(frame, W, H, 0, 0, W, cellH, [18, 18, 18, 255]);
 }
 
 // ── canvas, positioned so the estate fills the viewport ────────────────────
-const view = { r: -7, c: -1, z: 1 };
+const view = { r: -7, c: -2, z: 1 };
 const win = { worldR0: view.r, worldC0: view.c, z: 1, rows: ROWS - 1, cols: g.canvasCols };
 const canvasPng = await renderCanvas(win, g, scene);
 {

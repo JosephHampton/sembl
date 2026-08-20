@@ -9,7 +9,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { makeBuf, scaleTo, fillRect, drawText, textWidth } from './raster.js';
+import { makeBuf, blit, scaleTo, fillRect, drawText, textWidth } from './raster.js';
 import { RASTER_DIR, MANIFEST_PATH } from './paths.js';
 import { encodePng } from './png.js';
 import { join } from 'node:path';
@@ -120,7 +120,23 @@ export function iconRgba(id, w, h) {
   const key = `${id}:${w}x${h}`;
   if (cache.has(key)) return cache.get(key);
   const raw = iconRaw(id);
-  const out = raw ? scaleTo(raw, BASE, BASE, w, h) : placeholder(id, w, h);
+  let out;
+  if (!raw) out = placeholder(id, w, h);
+  else {
+    // Fit INSIDE the box and keep the artwork square, centred, padded with
+    // transparency. Scaling straight to w x h stretched every icon into
+    // whatever shape its slot happened to be: the palette's slot is 112x87,
+    // so square art was squashed 22% vertically and no longer matched the
+    // same icon dragged onto the canvas.
+    const k = Math.min(w / BASE, h / BASE);
+    const dw = Math.max(1, Math.round(BASE * k)), dh = Math.max(1, Math.round(BASE * k));
+    const fitted = scaleTo(raw, BASE, BASE, dw, dh);
+    if (dw === w && dh === h) out = fitted;
+    else {
+      out = makeBuf(w, h);
+      blit(out, w, h, fitted, dw, dh, Math.round((w - dw) / 2), Math.round((h - dh) / 2));
+    }
+  }
   if (cache.size > 300) cache.clear();
   cache.set(key, out);
   return out;

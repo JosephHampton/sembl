@@ -19,10 +19,16 @@
 </p>
 
 <p align="center">
+  <img src="brand/demo.gif" alt="Panning, zooming, dragging a node out of the palette and deleting it, inside a terminal" width="100%">
+</p>
+
+<p align="center"><sub>Panning, zooming, dragging a node out of the palette, deleting it. All of it inside a terminal.</sub></p>
+
+<p align="center">
   <img src="brand/hero.png" alt="A multi-VPC architecture estate drawn in sembl" width="100%">
 </p>
 
-<p align="center"><sub>Not a mockup. That diagram was drawn in sembl and exported with <code>e</code>.</sub></p>
+<p align="center"><sub>A real estate drawn in sembl: six VPCs and accounts, 48 services, connectors that follow the nodes.</sub></p>
 
 ---
 
